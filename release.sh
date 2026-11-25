@@ -23,7 +23,10 @@ swift test
 OUT=dist VERSION="$version" BUILD_NUMBER="$(git rev-list --count HEAD)" UNIVERSAL=1 SIGN_IDENTITY="$identity" ./build-app.sh
 app="dist/Configurator for the Razer Naga.app"
 zip="dist/Configurator-for-the-Razer-Naga-$version.zip"
-lipo "$app/Contents/MacOS/NagaApp" -verify_arch arm64 x86_64
+archs=" $(lipo -archs "$app/Contents/MacOS/NagaApp") "
+for arch in arm64 x86_64; do
+    case "$archs" in *" $arch "*) ;; *) fail "The app is missing $arch." ;; esac
+done
 
 rm -f "$zip"
 ditto -c -k --keepParent "$app" "$zip"
