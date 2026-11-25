@@ -53,6 +53,11 @@ swift run nagactl            # list commands
 swift run nagactl status
 ```
 
+## Releases
+
+Releases will be ZIP files on GitHub, signed with a Developer ID and notarized by Apple. `./release.sh <version>` makes one in `dist/`
+and publishes nothing; with `DRAFT=1` it also makes a draft release to review. No release has been made yet.
+
 ## Running the probe
 
 Needs the Xcode command line tools. It sends only an allowlist of read queries, but they do go to the mouse.
