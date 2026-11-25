@@ -47,10 +47,14 @@ On 2026-11-24 the app mapped 1-9 to keypad 1-9 with Karabiner ignoring the mouse
 while the mapping was active, so do not use it to check a mapping.
 
 macOS ties the Input Monitoring grant of an ad hoc build to that build's code hash. After a rebuild the entry can look on and not apply.
+A build signed with an Apple Development certificate kept its grant through a rebuild.
+
+After a replug with the app open, macOS gave the mouse new registry IDs and the app set the mapping again. The mapping also stayed
+set on the mouse's keyboard interfaces after the app was stopped.
 
 ## Not yet known
 
-- Whether mappings survive sleep, and whether the app restores them after a replug or restart
+- Whether mappings survive sleep, and whether open at login restores them after a restart
 - Whether games accept them
 - Whether DPI survives a power cycle
 - Which interface carries which button, and what the wheel tilt and DPI buttons send
@@ -58,6 +62,6 @@ macOS ties the Input Monitoring grant of an ad hoc build to that build's code ha
 
 ## Next steps
 
-1. Test replug, sleep, restart and open at login.
+1. Test sleep, restart and open at login.
 2. Add polling rate and lighting, each with a read-back check.
 3. Key combinations and per-app profiles.
