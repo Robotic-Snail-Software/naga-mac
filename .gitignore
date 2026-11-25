@@ -1,0 +1,65 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+*.xcarchive
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Build and release output
+build/
+dist/
+*.app
+*.dmg
+*.pkg
+
+# Razer's installers and anything extracted from them. Never commit these.
+/source/
+*.exe
+*.msi
+*.AppImage
+*.asar
+*.jsc
+*.bin
+
+# Local only: personal captures and backups
+/backups/
+
+# Signing and secrets
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+*.keychain
+*.keychain-db
+.env
+.env.*
+
+# Editors and local assistant settings
+.vscode/
+.idea/
+*.swp
+*~
+.claude/settings.local.json
