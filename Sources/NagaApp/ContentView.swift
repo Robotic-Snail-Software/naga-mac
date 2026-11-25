@@ -1,9 +1,11 @@
 import AppKit
 import NagaKit
+import ServiceManagement
 import SwiftUI
 
 struct ContentView: View {
     @Bindable var model: AppModel
+    let loginItem: LoginItem
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -15,6 +17,7 @@ struct ContentView: View {
                 BindingEditor(model: model)
             }
             ActiveToggle(model: model)
+            LoginToggle(loginItem: loginItem)
             Divider()
             DPIEditor(current: model.status?.dpi.x, isWriting: model.isWritingDPI) { value in
                 Task { await model.writeDPI(value) }
@@ -138,9 +141,6 @@ private struct BindingEditor: View {
                         }
                     }
                 }
-                if button.number > 9 {
-                    Text("Buttons 10 to 12 have not been checked on a mouse yet.").font(.callout).foregroundStyle(.secondary)
-                }
             } else {
                 Text("Select a side button to change what it types.").foregroundStyle(.secondary)
             }
@@ -164,6 +164,29 @@ private struct ActiveToggle: View {
         guard model.profile.isActive else { return "Off. This app is not changing the side buttons." }
         if model.isApplied && model.karabinerHoldsMouse { return "Set, but Karabiner-Elements is using the mouse." }
         return model.isApplied ? "Set, and set again after a replug while this app is open." : "Waiting for the mouse or permission."
+    }
+}
+
+private struct LoginToggle: View {
+    @Bindable var loginItem: LoginItem
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle("Open at login", isOn: Binding(get: { loginItem.isEnabled }, set: { loginItem.set($0) }))
+                .toggleStyle(.switch)
+            if loginItem.needsApproval {
+                HStack {
+                    Text("Allow it in Login Items settings.").font(.callout).foregroundStyle(.secondary)
+                    Button("Open Settings") { SMAppService.openSystemSettingsLoginItems() }
+                }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in loginItem.refresh() }
+        .alert("Configurator", isPresented: Binding(get: { loginItem.error != nil }, set: { if !$0 { loginItem.error = nil } })) {
+            Button("OK") {}
+        } message: {
+            Text(loginItem.error ?? "")
+        }
     }
 }
 

@@ -40,16 +40,24 @@ ID. Options, in the order to try them:
 On 2026-11-24 the mouse accepted its current DPI written back, then 1600, then 1800 again. Each was read back correctly. No
 other setter has been sent.
 
+## App test
+
+On 2026-11-24 the app mapped 1-9 to keypad 1-9 with Karabiner ignoring the mouse. A focused test window received keypad 1-9, then
+`0`, `-`, `=` from buttons 10-12. Without a mapping the twelve buttons type `1234567890-=`. Karabiner-EventViewer still showed `1`-`9`
+while the mapping was active, so do not use it to check a mapping.
+
+macOS ties the Input Monitoring grant of an ad hoc build to that build's code hash. After a rebuild the entry can look on and not apply.
+
 ## Not yet known
 
-- Whether settings survive a power cycle
-- Which interface carries which button
-- What buttons 10-12, the wheel tilt and the DPI buttons send
-- Whether key mappings can send keypad keys, which is what the owner uses, and whether games accept them
+- Whether mappings survive sleep, and whether the app restores them after a replug or restart
+- Whether games accept them
+- Whether DPI survives a power cycle
+- Which interface carries which button, and what the wheel tilt and DPI buttons send
 - Whether polling rate and lighting writes work
 
 ## Next steps
 
-1. Start a Swift package with a device library, a command line tool and the app.
-2. Apply mappings 1-9 to keypad 1-9 from it, and reapply after replug, wake and login.
-3. Add DPI, then polling rate and lighting, each with a read-back check.
+1. Test replug, sleep, restart and open at login.
+2. Add polling rate and lighting, each with a read-back check.
+3. Key combinations and per-app profiles.

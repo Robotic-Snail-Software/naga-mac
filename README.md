@@ -16,7 +16,8 @@ Early development, no releases. Tested on one mouse. See [docs/FEASIBILITY.md](d
 | Read lighting state | Works in the probe only |
 | Change DPI | Works from `nagactl`, read back after each write; the app's control is not tested on hardware |
 | Change polling rate, lighting | Planned; not tested |
-| Remap the side buttons to single keys without Karabiner-Elements | Implemented. One button tested with `hidutil`; not yet tested through the app |
+| Remap the side buttons to single keys without Karabiner-Elements | Works: 1-9 to keypad 1-9 tested through the app. Replug and games not tested |
+| Open at login | Implemented, not tested |
 | Key combinations, macros, per-app profiles | Planned; needs Accessibility permission |
 | Store button bindings on the mouse | No evidence the mouse supports it |
 
@@ -34,9 +35,12 @@ open "build/Configurator for the Razer Naga.app"
 
 Bindings are off until you turn them on.
 
-- **Input Monitoring:** macOS ignores the bindings without it. The app never reads your typing. An ad hoc build may need the
-  permission again after each rebuild; set `SIGN_IDENTITY` to a certificate of yours to avoid that.
+- **Input Monitoring:** macOS ignores the bindings without it. The app never reads your typing. Each ad hoc rebuild needs
+  the permission again: run `tccutil reset ListenEvent com.roboticsnailsoftware.naga-mac`, then grant it. Setting `SIGN_IDENTITY`
+  to a certificate of yours should avoid that.
 - **Karabiner-Elements:** it must not modify the Naga at the same time. The app warns you and leaves Karabiner's settings alone.
+- **Where bindings live:** in macOS, not on the mouse. The app sets them again after a replug or restart if it is running, so turn
+  on **Open at login**. Keep the app in one place, such as Applications, so macOS can find it.
 - **Quitting:** bindings stay until the mouse is unplugged or the Mac restarts. Turn them off first to remove them. Turning them
   on replaces any other per-device key mapping on the mouse's keyboard, and turning them off clears it.
 

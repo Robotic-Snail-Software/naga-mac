@@ -4,7 +4,7 @@ import Foundation
 public struct SideButton: Hashable, Sendable, Identifiable {
     public let number: Int
     public var id: Int { number }
-    /// What the button types without a mapping. Checked on hardware for 1 and 2; the rest are assumed to follow the number row.
+    /// What the button types without a mapping. Checked on hardware for all twelve.
     public var usage: Int { number < 11 ? 0x1D + number : 0x22 + number }
     public static let all = (1...12).map(SideButton.init(number:))
 
