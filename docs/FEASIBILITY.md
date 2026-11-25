@@ -7,7 +7,7 @@ unpacked and read, never run.
 
 An app looks feasible. Settings and button bindings are two separate problems:
 
-- **Settings (DPI, polling rate, lighting)** live on the mouse and are reachable from user space. Reads are verified.
+- **Settings (DPI, polling rate, lighting)** live on the mouse and are reachable from user space. Reads and a DPI write are verified.
 - **Bindings** are not known to live on the mouse. Expect them to be applied by the Mac while the app, or a small login item, runs.
 
 ## What Razer's software offers
@@ -23,9 +23,11 @@ An app looks feasible. Settings and button bindings are two separate problems:
 Through Karabiner-Elements the side buttons are seen as ordinary number keys from a keyboard with the mouse's vendor and product
 ID. Options, in the order to try them:
 
-1. **Per-device key mapping** (`UserKeyMapping`, what `hidutil` sets). One key to one key, with no driver. Enough for a 1-9 to
-   keypad 1-9 setup. It has to be set again after a replug or restart. Reading the property works; setting it is untested, and
-   Karabiner must ignore the mouse for a fair test because it takes the device over.
+1. **Per-device key mapping** (`UserKeyMapping`, what `hidutil` sets). One key to one key, with no driver. Tested 2026-11-24 with
+   Karabiner ignoring the mouse: mapping `1` to `z` changed the Naga's button 1 and left its button 2 and the normal keyboard
+   alone. No root needed. It needs Input Monitoring: without it the property is stored and reads back, but has no effect, and
+   WindowServer logs "Insufficient permissions to remap alphanumeric keys or special characters". Only a press shows the
+   difference, so an app must check the permission itself. Keeping the mapping across a replug or restart is untested.
 2. **Mapping plus an event tap**, for combinations and macros: map each button to an otherwise unused key, then translate that
    key. Needs Accessibility permission. Some games may treat synthetic events differently.
 3. **Driver mode** (`00/04`). The second interface declares vendor input reports 4 and 5, which may carry the buttons in this
@@ -33,15 +35,21 @@ ID. Options, in the order to try them:
 4. **Firmware remapping.** The protocol reference lists remap commands only for keyboards. Elsewhere, a developer's guessed
    writes to a DeathAdder V2 disabled a button. Not worth guessing at.
 
+## DPI write test
+
+On 2026-11-24 the mouse accepted its current DPI written back, then 1600, then 1800 again. Each was read back correctly. No
+other setter has been sent.
+
 ## Not yet known
 
-- Whether the mouse accepts writes, and whether settings survive a power cycle
+- Whether settings survive a power cycle
 - Which interface carries which button
-- Whether option 1 works on this macOS version without elevated rights
 - What buttons 10-12, the wheel tilt and the DPI buttons send
+- Whether key mappings can send keypad keys, which is what the owner uses, and whether games accept them
+- Whether polling rate and lighting writes work
 
 ## Next steps
 
-1. With the owner's go-ahead, test option 1 on one button with Karabiner ignoring the mouse, then undo it.
-2. With the owner's go-ahead, write the current DPI back unchanged, then change it, read it back and restore it.
-3. If both work, start a Swift package with a device library, a command line tool and the app.
+1. Start a Swift package with a device library, a command line tool and the app.
+2. Apply mappings 1-9 to keypad 1-9 from it, and reapply after replug, wake and login.
+3. Add DPI, then polling rate and lighting, each with a read-back check.

@@ -1,6 +1,6 @@
 # Protocol notes
 
-Sources: **V** verified on a Naga 2014 by `probe/naga-probe.c`; **R** stated by the
+Sources: **V** verified on a Naga 2014 by `probe/naga-probe.c` or a separate DPI test; **R** stated by the
 [uchroma protocol reference](https://hyperb1iss.github.io/uchroma/reference/razer-protocol-reference.html), not tested here.
 
 ## Interfaces (V, from the USB descriptors)
@@ -44,7 +44,7 @@ Arguments are request, then reply. All replied with status 2 unless noted.
 | `00/82` | serial | 22 bytes | Not recorded |
 | `00/84` | device mode | `00 00` | Normal (R) |
 | `00/85` | polling rate | `02` | 500 Hz (R) |
-| `04/85` | DPI, arg `01` or `00` | `07 08 07 08` after the arg | 1800 x 1800 as big-endian values; inferred |
+| `04/85` | DPI, arg `01` or `00` | `07 08 07 08` after the arg | 1800 x 1800 as big-endian values; confirmed by the write test |
 | `03/80` | LED state, args `01 led` | `01` for leds 01, 04, 05 | On |
 | `03/82` | LED mode | `00`, `02`, `00` for leds 01, 04, 05 | Meaning not confirmed |
 | `03/83` | LED brightness | `8A` for leds 01, 04, 05 | 138 of 255, if 255 is full |
@@ -55,5 +55,8 @@ A status of 2 shows the command was accepted. It does not by itself show that an
 
 ## Writes
 
-None sent. Listed by R: `00/04` device mode, `00/05` polling rate, `04/05` DPI, `03/00`, `03/02`, `03/03` LED state, mode, brightness.
+`04/05` DPI (V): arguments `00, x hi, x lo, y hi, y lo, 00, 00`, size 7. Replied status 2, and `04/85` read the new value back with
+argument `00` and `01`. Persistence over a power cycle is untested.
+
+Listed by R, not sent: `00/04` device mode, `00/05` polling rate, `03/00`, `03/02`, `03/03` LED state, mode, brightness.
 Firmware update and reset commands are out of scope and must never be sent.

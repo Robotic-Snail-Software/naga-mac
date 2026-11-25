@@ -13,8 +13,9 @@ Feasibility study. There is no app yet, only a read-only probe. See [docs/FEASIB
 | Feature | State |
 |---|---|
 | Read firmware, DPI, polling rate, lighting state | Works in the probe, tested on one mouse |
-| Change DPI, polling rate, lighting | Planned; no write has been sent yet |
-| Remap the side buttons to single keys without Karabiner-Elements | Planned; mechanism identified, not tested |
+| Change DPI | Write and restore tested on one mouse; not in the probe |
+| Change polling rate, lighting | Planned; not tested |
+| Remap the side buttons to single keys without Karabiner-Elements | One button tested; needs Input Monitoring permission |
 | Key combinations, macros, per-app profiles | Planned; needs Accessibility permission |
 | Store button bindings on the mouse | No evidence the mouse supports it |
 
