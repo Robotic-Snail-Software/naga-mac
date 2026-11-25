@@ -19,11 +19,16 @@ struct NagaApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var model = AppModel()
     @State private var loginItem = LoginItem()
+    @State private var updates = UpdateChecker()
 
     var body: some Scene {
         Window("Configurator for the Razer Naga", id: "main") {
-            ContentView(model: model, loginItem: loginItem)
+            ContentView(model: model, loginItem: loginItem, updates: updates)
         }
         .windowResizability(.contentSize)
+
+        Settings {
+            UpdateSettings(updates: updates)
+        }
     }
 }

@@ -18,6 +18,7 @@ Early development, no releases. Tested on one mouse. See [docs/FEASIBILITY.md](d
 | Change polling rate, lighting | Planned; not tested |
 | Remap the side buttons to single keys without Karabiner-Elements | Works through the app, and restored after a replug with the app open. Games not tested |
 | Open at login | Implemented, not tested |
+| Check for updates | Implemented; there are no releases yet |
 | Key combinations, macros, per-app profiles | Planned; needs Accessibility permission |
 | Store button bindings on the mouse | No evidence the mouse supports it |
 
@@ -45,6 +46,11 @@ Bindings are off until you turn them on.
   on replaces any other per-device key mapping on the mouse's keyboard, and turning them off clears it.
 
 The profile is stored in `~/Library/Application Support/Configurator for the Razer Naga`.
+
+### Updates
+
+Once a day the app asks GitHub whether there is a newer release. GitHub sees your IP address, as with any web request;
+nothing about your mouse is sent. Turn it off in Settings. It opens the release page and installs nothing.
 
 ### Command line
 

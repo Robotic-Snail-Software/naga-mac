@@ -70,6 +70,30 @@ private func reply(_ command: Command, status: UInt8 = 2, _ arguments: [UInt8]) 
     }
 }
 
+@Suite struct ReleaseTests {
+    private func json(tag: String = "v0.2.0", url: String = "https://github.com/Robotic-Snail-Software/naga-mac/releases/tag/v0.2.0",
+                      draft: Bool = false, prerelease: Bool = false) -> Data {
+        Data(#"{"tag_name":"\#(tag)","html_url":"\#(url)","draft":\#(draft),"prerelease":\#(prerelease)}"#.utf8)
+    }
+
+    @Test func comparesVersions() throws {
+        let release = try #require(Release(json: json()))
+        #expect(release.version == "0.2.0")
+        for old in ["0.1.0", "0.1.9", "0.1.10", "0.1", "0"] { #expect(release.isNewer(than: old)) }
+        for same in ["0.2.0", "0.2", "0.10.0", "1.0.0", "", "beta"] { #expect(!release.isNewer(than: same)) }
+    }
+
+    @Test func refusesOtherReplies() {
+        #expect(Release(json: json(draft: true)) == nil)
+        #expect(Release(json: json(prerelease: true)) == nil)
+        #expect(Release(json: json(tag: "v1.0-beta")) == nil)
+        #expect(Release(json: json(url: "https://example.com/Robotic-Snail-Software/naga-mac/releases/tag/v0.2.0")) == nil)
+        #expect(Release(json: json(url: "http://github.com/Robotic-Snail-Software/naga-mac/releases/tag/v0.2.0")) == nil)
+        #expect(Release(json: json(url: "https://github.com/someone/else/releases/tag/v0.2.0")) == nil)
+        #expect(Release(json: Data()) == nil)
+    }
+}
+
 @Suite struct KarabinerTests {
     private func config(ignore: Bool, selected: Bool) -> Data {
         Data("""

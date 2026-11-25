@@ -6,10 +6,12 @@ import SwiftUI
 struct ContentView: View {
     @Bindable var model: AppModel
     let loginItem: LoginItem
+    let updates: UpdateChecker
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             StatusHeader(isConnected: model.isConnected, firmware: model.status?.firmware, pollingRate: model.status?.pollingRate)
+            if case .available(let release) = updates.result { UpdateNotice(version: release.version, page: release.page) }
             if model.isConnected && !model.isPermitted { PermissionNotice() }
             if model.karabinerHoldsMouse { KarabinerNotice() }
             HStack(alignment: .top, spacing: 24) {
@@ -83,6 +85,44 @@ private struct PermissionNotice: View {
 private struct KarabinerNotice: View {
     var body: some View {
         Notice(text: "Karabiner-Elements appears to be using this mouse, so bindings set here will have no effect. In Karabiner's Devices settings, turn off Modify events for the Naga.") { EmptyView() }
+    }
+}
+
+private struct UpdateNotice: View {
+    let version: String
+    let page: URL
+
+    var body: some View {
+        HStack {
+            Label("Version \(version) is available.", systemImage: "arrow.down.circle.fill")
+            Spacer()
+            Link("View Release", destination: page)
+        }
+        .padding(12)
+        .background(.quaternary, in: .rect(cornerRadius: 8))
+    }
+}
+
+struct UpdateSettings: View {
+    @Bindable var updates: UpdateChecker
+
+    var body: some View {
+        Form {
+            Toggle("Check for updates once a day", isOn: $updates.isAutomatic)
+            Text("Asks GitHub for the newest release. GitHub sees your IP address, as with any web request. Nothing about your mouse is sent.")
+                .font(.callout).foregroundStyle(.secondary)
+            HStack {
+                Button("Check Now") { Task { await updates.check() } }.disabled(updates.isChecking)
+                switch updates.result {
+                case .none: EmptyView()
+                case .current: Text("No newer release.")
+                case .available(let release): Link("Version \(release.version) is available", destination: release.page)
+                case .failed: Text("Could not check for updates.")
+                }
+            }
+        }
+        .padding(20)
+        .frame(width: 400)
     }
 }
 
